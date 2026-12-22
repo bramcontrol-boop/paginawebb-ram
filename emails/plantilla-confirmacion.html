@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<title>Recibimos tu solicitud</title>
+</head>
+<!-- Respuesta automática para quien completa el formulario (EmailJS → Auto-Reply).
+     Variables: {{referencia}} {{nombre}} {{empresa}} {{email}} {{mensaje}} {{fecha}} -->
+<body style="margin:0;padding:0;background:#EEF2F2;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Recibimos tu solicitud de diagnóstico. Te contactaremos dentro de 48 horas hábiles.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#EEF2F2;">
+  <tr>
+    <td align="center" style="padding:40px 16px;">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#FFFFFF;border:1px solid #DCE4E3;font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#131919;">
+
+        <!-- Membrete -->
+        <tr>
+          <td bgcolor="#00626B" style="background:#00626B;padding:26px 40px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td valign="middle" style="font-family:Segoe UI,Helvetica,Arial,sans-serif;font-size:20px;font-weight:700;letter-spacing:-.01em;color:#FFFFFF;">
+                  <img src="https://b-ram.cl/assets/img/LogoWhite.png" width="44" alt="" style="display:inline-block;vertical-align:middle;border:0;width:44px;height:auto;margin-right:12px;" /><span style="vertical-align:middle;color:#FFFFFF;">B-RAM</span>
+                </td>
+                <td valign="middle" align="right" style="font-size:12px;line-height:1.5;color:#D2E8E9;">
+                  Ref. {{referencia}}
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Saludo -->
+        <tr>
+          <td style="padding:32px 40px 8px;">
+            <p style="margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#00626B;">Solicitud recibida</p>
+            <h1 style="margin:0 0 14px;font-size:22px;line-height:1.3;font-weight:600;color:#131919;">Hola {{nombre}}, gracias por escribirnos</h1>
+            <p style="margin:0;font-size:15px;line-height:1.65;color:#3A4646;">
+              Recibimos tu solicitud de diagnóstico previsional para <strong style="color:#131919;">{{empresa}}</strong>. Un especialista de nuestro equipo te contactará dentro de las próximas <strong style="color:#131919;">48 horas hábiles</strong> para coordinar la reunión inicial.
+            </p>
+          </td>
+        </tr>
+
+        <!-- Próximos pasos -->
+        <tr>
+          <td style="padding:24px 40px 8px;">
+            <p style="margin:0 0 4px;font-size:13px;color:#5B6868;">Qué pasa ahora</p>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:14px;border-top:1px solid #E6ECEB;">
+              <tr>
+                <td width="40" valign="top" style="padding:14px 0;border-bottom:1px solid #E6ECEB;">
+                  <span style="display:inline-block;width:24px;height:24px;line-height:24px;border-radius:12px;background:#00626B;color:#FFFFFF;font-size:12px;font-weight:700;text-align:center;">&#10003;</span>
+                </td>
+                <td style="padding:14px 0;border-bottom:1px solid #E6ECEB;">
+                  <strong>Solicitud recibida</strong><br /><span style="color:#5B6868;">{{fecha}}</span>
+                </td>
+              </tr>
+              <tr>
+                <td width="40" valign="top" style="padding:14px 0;border-bottom:1px solid #E6ECEB;">
+                  <span style="display:inline-block;width:22px;height:22px;line-height:22px;border-radius:12px;border:1px solid #00626B;color:#00626B;font-size:12px;font-weight:700;text-align:center;">2</span>
+                </td>
+                <td style="padding:14px 0;border-bottom:1px solid #E6ECEB;">
+                  <strong>Reunión de diagnóstico</strong><br /><span style="color:#5B6868;">Revisamos tu contexto previsional, sin costo.</span>
+                </td>
+              </tr>
+              <tr>
+                <td width="40" valign="top" style="padding:14px 0;border-bottom:1px solid #E6ECEB;">
+                  <span style="display:inline-block;width:22px;height:22px;line-height:22px;border-radius:12px;border:1px solid #00626B;color:#00626B;font-size:12px;font-weight:700;text-align:center;">3</span>
+                </td>
+                <td style="padding:14px 0;border-bottom:1px solid #E6ECEB;">
+                  <strong>Informe ejecutivo</strong><br /><span style="color:#5B6868;">Hallazgos cuantificados y plan priorizado.</span>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Resumen -->
+        <tr>
+          <td style="padding:24px 40px 8px;">
+            <p style="margin:0 0 10px;font-size:13px;color:#5B6868;">Tu mensaje</p>
+            <p style="margin:0;padding:14px 16px;background:#F1F7F6;font-size:14px;line-height:1.6;color:#131919;white-space:pre-line;">{{mensaje}}</p>
+          </td>
+        </tr>
+
+        <!-- Contacto -->
+        <tr>
+          <td style="padding:24px 40px 34px;">
+            <p style="margin:0;font-size:14px;line-height:1.65;color:#3A4646;">
+              Si quieres agregar información o documentos, responde directamente a este correo o escríbenos a
+              <a href="mailto:contacto@b-ram.cl" style="color:#00626B;font-weight:600;text-decoration:none;">contacto@b-ram.cl</a>.
+            </p>
+            <p style="margin:18px 0 0;font-size:14px;line-height:1.5;color:#131919;">
+              Saludos,<br /><strong>Equipo B-RAM</strong>
+            </p>
+          </td>
+        </tr>
+
+        <!-- Pie -->
+        <tr>
+          <td style="padding:18px 40px;border-top:1px solid #E6ECEB;font-size:12px;line-height:1.6;color:#5B6868;">
+            B-RAM · Consultoría en gestión previsional · <a href="https://b-ram.cl" style="color:#5B6868;text-decoration:underline;">b-ram.cl</a><br />
+            Recibes este correo porque completaste el formulario de contacto en nuestro sitio web.
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>
