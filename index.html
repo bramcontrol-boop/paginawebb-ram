@@ -8,12 +8,11 @@
 <link rel="apple-touch-icon" href="assets/img/favicon-180.png" />
 <meta name="theme-color" content="#00626B" />
 <meta name="description" content="Consultora especializada en gestión previsional para empresas. Recuperación de excesos, regularización y control con tecnología aplicada al análisis de datos." />
-<meta name="theme-color" content="#00626B" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="preload" as="image" href="assets/img/fotos/hero-edificios.jpg" />
+<link rel="preload" as="image" href="assets/img/fotos/hero-edificios.jpg" fetchpriority="high" />
 
 <link rel="stylesheet" href="css/styles.css" />
 <script>
@@ -80,6 +79,7 @@
       </button>
     </div>
   </div>
+  <span class="nav-progress" aria-hidden="true"></span>
 </header>
 
 <main id="main">
@@ -87,7 +87,7 @@
 <!-- HERO ------------------------------------------------------------ -->
 <section class="hero" id="top">
   <div class="hero-media" aria-hidden="true">
-    <img src="assets/img/fotos/hero-edificios.jpg" alt="" data-parallax="0.18" />
+    <img src="assets/img/fotos/hero-edificios.jpg" alt="" data-parallax="0.16" fetchpriority="high" />
   </div>
   <div class="wrap hero-body">
     <h1 class="hero-title">
@@ -100,18 +100,18 @@
         Unimos análisis de datos y conocimiento técnico del sistema previsional para que la gestión de tu empresa sea estructurada, trazable y preventiva.
       </p>
       <div class="hero-actions">
-        <a href="#servicios" class="btn btn-paper"><span>Ver servicios</span><svg class="arr" aria-hidden="true"><use href="#ic-arrow"/></svg></a>
-        <a href="#metodologia" class="btn btn-outline-light">Cómo trabajamos</a>
+        <button type="button" class="btn btn-paper" data-open-form><span>Solicitar diagnóstico</span><svg class="arr" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
+        <a href="#servicios" class="btn btn-outline-light">Ver servicios</a>
       </div>
     </div>
   </div>
   <div class="hero-fronts">
     <div class="wrap fronts-grid">
-      <a href="#servicios" class="front" data-svc-link="1">
+      <a href="#svc-0" class="front" data-svc-link="0">
         <svg aria-hidden="true"><use href="#ic-coin"/></svg>
         <span><b>Recuperación de excesos y subsidios</b>Recursos previsionales que ya son de tu empresa</span>
       </a>
-      <a href="#servicios" class="front" data-svc-link="2">
+      <a href="#svc-2" class="front" data-svc-link="2">
         <svg aria-hidden="true"><use href="#ic-file-check"/></svg>
         <span><b>Regularización técnica documentada</b>Corrección trazable ante AFP, Isapres y AFC</span>
       </a>
@@ -124,13 +124,10 @@
 </section>
 
 <!-- QUIÉNES SOMOS --------------------------------------------------- -->
-<section class="about" id="quienes-somos">
+<section class="about" id="quienes-somos" aria-labelledby="about-title">
   <div class="wrap about-grid">
-    <figure class="photo about-photo" data-reveal="clip">
-      <img src="assets/img/fotos/reunion-asesoria.jpg" alt="Dos profesionales revisando antecedentes en una reunión de trabajo" loading="lazy" />
-    </figure>
     <div class="about-copy">
-      <h2 class="h2" data-reveal>Una consultora previsional con <em>lógica de empresa tecnológica.</em></h2>
+      <h2 class="h2" id="about-title" data-reveal>Una consultora previsional con <em>lógica de empresa tecnológica.</em></h2>
       <p class="lead" data-reveal>Somos profesionales con experiencia directa dentro del sistema previsional. Apoyamos a RR.HH., Finanzas y Administración con algo más que una revisión puntual: operaciones previsionales que funcionan.</p>
       <dl class="about-def" data-stagger>
         <div>
@@ -143,76 +140,108 @@
         </div>
       </dl>
     </div>
+    <figure class="photo about-photo" data-reveal="clip">
+      <img src="assets/img/fotos/reunion-asesoria.jpg" alt="Dos profesionales revisando antecedentes en una reunión de trabajo" loading="lazy" data-parallax="0.06" />
+    </figure>
   </div>
   <div class="wrap">
-    <div class="about-figs" data-stagger aria-label="B-RAM en cifras">
-      <div class="fig">
-          <span class="fig-ic"><svg aria-hidden="true"><use href="#ic-report"/></svg></span>
-          <b><span data-count="100">100</span><small>%</small></b>
-          <span class="fig-l">Trazabilidad en cada gestión</span>
-        </div>
-        <div class="fig">
-          <span class="fig-ic"><svg aria-hidden="true"><use href="#ic-signal"/></svg></span>
-          <b><span data-count="24">24</span><small>/7</small></b>
-          <span class="fig-l">Monitoreo normativo activo</span>
-        </div>
-        <div class="fig">
-          <span class="fig-ic"><svg aria-hidden="true"><use href="#ic-shield"/></svg></span>
-          <b><small>≥</small>0</b>
-          <span class="fig-l">Errores previsionales sin detectar</span>
-        </div>
-        <div class="fig">
-          <span class="fig-ic"><svg aria-hidden="true"><use href="#ic-clock"/></svg></span>
-          <b><span data-count="15">15</span><small>días</small></b>
-          <span class="fig-l">Hábiles para tu informe ejecutivo</span>
-        </div>
-    </div>
+    <ul class="figs" data-stagger aria-label="B-RAM en cifras">
+      <li class="fig">
+        <b><span data-count="100">100</span><small>%</small></b>
+        <span class="fig-l">Trazabilidad en cada gestión</span>
+      </li>
+      <li class="fig">
+        <b><span data-count="24">24</span><small>/7</small></b>
+        <span class="fig-l">Monitoreo normativo activo</span>
+      </li>
+      <li class="fig">
+        <b><small>≥</small>0</b>
+        <span class="fig-l">Errores previsionales sin detectar</span>
+      </li>
+      <li class="fig">
+        <b><span data-count="15">15</span><small>días</small></b>
+        <span class="fig-l">Hábiles para tu informe ejecutivo</span>
+      </li>
+    </ul>
   </div>
 </section>
 
 <!-- SERVICIOS ------------------------------------------------------- -->
-<section class="services" id="servicios">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="h2" data-reveal>Servicios diseñados para la <em>salud previsional</em> de tu empresa.</h2>
-      <p class="lead" data-reveal>Actuamos en tres frentes: optimizar recursos, asegurar cumplimiento normativo y reducir contingencias, con trazabilidad en cada etapa.</p>
+<section class="services" id="servicios" aria-labelledby="svc-title">
+  <div class="wrap svc-grid">
+    <div class="svc-aside">
+      <div class="svc-aside-inner">
+        <h2 class="h2" id="svc-title" data-reveal>Servicios diseñados para la <em>salud previsional</em> de tu empresa.</h2>
+        <p class="lead" data-reveal>Actuamos en tres frentes: optimizar recursos, asegurar cumplimiento normativo y reducir contingencias, con trazabilidad en cada etapa.</p>
+        <figure class="photo svc-photo" data-reveal="clip" aria-hidden="true">
+          <img src="assets/img/fotos/revision-documentos.jpg" alt="" loading="lazy" class="on" />
+          <img src="assets/img/fotos/analisis-datos.jpg" alt="" loading="lazy" />
+          <img src="assets/img/fotos/equipo-presentacion.jpg" alt="" loading="lazy" />
+        </figure>
+      </div>
     </div>
 
-    <div class="svc" data-reveal>
-      <div class="svc-nav">
-        <figure class="photo svc-photo" aria-hidden="true">
-          <img src="assets/img/fotos/revision-documentos.jpg" alt="" loading="lazy" />
-        </figure>
-        <p class="svc-nav-label">Tres frentes de trabajo</p>
-        <div class="svc-tabs" role="tablist" id="svc-tabs" aria-label="Servicios" data-stagger>
-          <button type="button" role="tab" class="svc-tab active" id="svc-tab-0" aria-controls="svc-detail" aria-selected="true">
-            <span class="svc-tab-n">01</span>
-            <span class="svc-tab-t">Gestión de subsidios a favor del empleador</span>
-            <svg class="arr" aria-hidden="true"><use href="#ic-arrow"/></svg>
-          </button>
-          <button type="button" role="tab" class="svc-tab" id="svc-tab-1" aria-controls="svc-detail" aria-selected="false" tabindex="-1">
-            <span class="svc-tab-n">02</span>
-            <span class="svc-tab-t">Recuperación de pagos previsionales en exceso</span>
-            <svg class="arr" aria-hidden="true"><use href="#ic-arrow"/></svg>
-          </button>
-          <button type="button" role="tab" class="svc-tab" id="svc-tab-2" aria-controls="svc-detail" aria-selected="false" tabindex="-1">
-            <span class="svc-tab-n">03</span>
-            <span class="svc-tab-t">Regularización de deudas e inconsistencias</span>
-            <svg class="arr" aria-hidden="true"><use href="#ic-arrow"/></svg>
-          </button>
+    <div class="svc-list" id="svc-list" data-stagger>
+      <details class="svc" id="svc-0" name="servicio" open>
+        <summary>
+          <span class="svc-ic"><svg aria-hidden="true"><use href="#ic-coin"/></svg></span>
+          <span class="svc-t">Gestión de subsidios a favor del empleador</span>
+          <span class="svc-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="svc-body">
+          <p>Identificamos, validamos y gestionamos los subsidios a los que tu empresa tiene derecho: contratación, permanencia laboral, SUE y otros incentivos de la normativa vigente. Muchas empresas los pierden por falta de gestión oportuna.</p>
+          <p class="svc-sub">Alcance</p>
+          <ul class="svc-items">
+            <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Subsidios no gestionados</li>
+            <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Validación de requisitos normativos</li>
+            <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Aplicación correcta del beneficio</li>
+            <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Regularización administrativa</li>
+          </ul>
         </div>
-        <p class="svc-nav-foot">Ante AFP, Isapres, AFC y demás instituciones previsionales.</p>
-      </div>
-      <div class="svc-detail" role="tabpanel" id="svc-detail" aria-labelledby="svc-tab-0" tabindex="0"></div>
+      </details>
+      <details class="svc" id="svc-1" name="servicio">
+        <summary>
+          <span class="svc-ic"><svg aria-hidden="true"><use href="#ic-exchange"/></svg></span>
+          <span class="svc-t">Recuperación de pagos previsionales en exceso</span>
+          <span class="svc-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="svc-body">
+          <p>Revisamos la trazabilidad histórica de cotizaciones para detectar pagos duplicados, mal imputados o excesivos. Cuantificamos el monto recuperable y gestionamos la devolución directamente ante las instituciones.</p>
+          <p class="svc-sub">Alcance</p>
+          <ul class="svc-items">
+            <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Excesos por licencias médicas</li>
+            <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Trabajo pesado y SIS</li>
+            <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Rezagos AFC</li>
+            <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Cuantificación y recuperación</li>
+          </ul>
+        </div>
+      </details>
+      <details class="svc" id="svc-2" name="servicio">
+        <summary>
+          <span class="svc-ic"><svg aria-hidden="true"><use href="#ic-file-check"/></svg></span>
+          <span class="svc-t">Regularización de deudas e inconsistencias previsionales</span>
+          <span class="svc-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="svc-body">
+          <p>Diagnosticamos el origen técnico de deudas o inconsistencias y gestionamos su normalización ante AFP, Isapres, AFC u otras entidades. Intervenimos en el boletín laboral y previsional para proteger el cumplimiento de la empresa.</p>
+          <p class="svc-sub">Alcance</p>
+          <ul class="svc-items">
+            <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Boletín laboral y previsional</li>
+            <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Regularización técnica</li>
+            <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Apoyo administrativo</li>
+            <li><svg aria-hidden="true"><use href="#ic-check"/></svg>Normalización del registro</li>
+          </ul>
+        </div>
+      </details>
+      <p class="svc-foot">Ante AFP, Isapres, AFC y demás instituciones previsionales.</p>
     </div>
   </div>
 
-  <div class="model" data-reveal>
+  <div class="model" aria-labelledby="model-title">
     <span class="model-mark" aria-hidden="true">%</span>
     <div class="wrap model-grid">
-      <div class="model-copy">
-        <span class="model-tag">Modelo de cobro</span>
-        <h2 class="model-title">Cobramos solo sobre lo que recuperamos.</h2>
+      <div class="model-copy" data-reveal>
+        <h2 class="model-title" id="model-title">Cobramos solo sobre lo que recuperamos.</h2>
         <p class="model-desc">No cobramos por tiempo ni por informes. Nuestros honorarios están alineados al valor real que generamos para tu empresa.</p>
       </div>
       <ul class="model-list" data-stagger>
@@ -226,168 +255,157 @@
 </section>
 
 <!-- POR QUÉ B-RAM --------------------------------------------------- -->
-<section class="why" id="diferenciadores">
+<section class="why" id="diferenciadores" aria-labelledby="why-title">
   <div class="wrap">
-    <div class="sec-head why-head">
-      <h2 class="h2" data-reveal>Tu empresa merece más que una revisión previsional. <em>Merece una arquitectura.</em></h2>
+    <div class="why-head">
+      <h2 class="h2 h2-wide" id="why-title" data-reveal>Tu empresa merece más que una revisión previsional. <em>Merece una arquitectura.</em></h2>
       <p class="lead" data-reveal>No detectamos errores cuando ya es tarde: construimos los sistemas para que no ocurran.</p>
     </div>
 
-    <div class="why-body">
-      <div class="diff-grid" data-stagger>
-        <div class="diff"><span class="diff-ic"><svg aria-hidden="true"><use href="#ic-cpu"/></svg></span><h3>Tecnología aplicada</h3><p>Analizamos grandes volúmenes de datos previsionales.</p></div>
-        <div class="diff"><span class="diff-ic"><svg aria-hidden="true"><use href="#ic-book"/></svg></span><h3>Conocimiento real del sistema</h3><p>Sabemos cómo operan las instituciones por dentro.</p></div>
-        <div class="diff"><span class="diff-ic"><svg aria-hidden="true"><use href="#ic-signal"/></svg></span><h3>Actualización permanente</h3><p>Ningún cambio normativo te toma por sorpresa.</p></div>
-        <div class="diff"><span class="diff-ic"><svg aria-hidden="true"><use href="#ic-report"/></svg></span><h3>Transparencia total</h3><p>Reportes claros en cada etapa del proceso.</p></div>
-        <div class="diff"><span class="diff-ic"><svg aria-hidden="true"><use href="#ic-users"/></svg></span><h3>Capacitación preventiva</h3><p>Corregimos en origen los errores recurrentes.</p></div>
-        <div class="diff"><span class="diff-ic"><svg aria-hidden="true"><use href="#ic-sync"/></svg></span><h3>Monitoreo mensual</h3><p>Revisión sistemática tras cada pago de cotizaciones.</p></div>
-      </div>
+    <ul class="diff-grid" data-stagger>
+      <li class="diff"><span class="diff-ic"><svg aria-hidden="true"><use href="#ic-cpu"/></svg></span><h3>Tecnología aplicada</h3><p>Analizamos grandes volúmenes de datos previsionales.</p></li>
+      <li class="diff"><span class="diff-ic"><svg aria-hidden="true"><use href="#ic-book"/></svg></span><h3>Conocimiento real del sistema</h3><p>Sabemos cómo operan las instituciones por dentro.</p></li>
+      <li class="diff"><span class="diff-ic"><svg aria-hidden="true"><use href="#ic-signal"/></svg></span><h3>Actualización permanente</h3><p>Ningún cambio normativo te toma por sorpresa.</p></li>
+      <li class="diff"><span class="diff-ic"><svg aria-hidden="true"><use href="#ic-report"/></svg></span><h3>Transparencia total</h3><p>Reportes claros en cada etapa del proceso.</p></li>
+      <li class="diff"><span class="diff-ic"><svg aria-hidden="true"><use href="#ic-users"/></svg></span><h3>Capacitación preventiva</h3><p>Corregimos en origen los errores recurrentes.</p></li>
+      <li class="diff"><span class="diff-ic"><svg aria-hidden="true"><use href="#ic-sync"/></svg></span><h3>Monitoreo mensual</h3><p>Revisión sistemática tras cada pago de cotizaciones.</p></li>
+    </ul>
 
-      <div class="versus" role="table" aria-label="Consultora tradicional frente a B-RAM" data-stagger>
-        <div class="versus-head" role="row"><span role="columnheader">Consultora tradicional</span><span role="columnheader">B-RAM</span></div>
-        <div class="versus-row" role="row"><span role="cell"><svg aria-hidden="true"><use href="#ic-x"/></svg>Revisa casos puntuales cuando ya hay problema</span><span role="cell"><svg aria-hidden="true"><use href="#ic-check"/></svg>Detecta y previene antes de que ocurra</span></div>
-        <div class="versus-row" role="row"><span role="cell"><svg aria-hidden="true"><use href="#ic-x"/></svg>Sin tecnología para analizar volumen</span><span role="cell"><svg aria-hidden="true"><use href="#ic-check"/></svg>Procesamiento masivo de datos</span></div>
-        <div class="versus-row" role="row"><span role="cell"><svg aria-hidden="true"><use href="#ic-x"/></svg>Incorpora los cambios normativos tarde</span><span role="cell"><svg aria-hidden="true"><use href="#ic-check"/></svg>Monitoreo normativo activo y continuo</span></div>
-        <div class="versus-row" role="row"><span role="cell"><svg aria-hidden="true"><use href="#ic-x"/></svg>Gestión opaca, difícil de auditar</span><span role="cell"><svg aria-hidden="true"><use href="#ic-check"/></svg>Reportes trazables en todo momento</span></div>
-        <div class="versus-row" role="row"><span role="cell"><svg aria-hidden="true"><use href="#ic-x"/></svg>No capacita al equipo interno</span><span role="cell"><svg aria-hidden="true"><use href="#ic-check"/></svg>Corrige las prácticas desde la raíz</span></div>
-      </div>
+    <div class="versus" role="table" aria-label="Consultora tradicional frente a B-RAM" data-reveal>
+      <div class="versus-head" role="row"><span role="columnheader">Consultora tradicional</span><span role="columnheader"><img src="assets/img/LogoWhite.png" alt="" width="20" height="20" />B-RAM</span></div>
+      <div class="versus-row" role="row"><span role="cell"><svg aria-hidden="true"><use href="#ic-x"/></svg>Revisa casos puntuales cuando ya hay problema</span><span role="cell"><svg aria-hidden="true"><use href="#ic-check"/></svg>Detecta y previene antes de que ocurra</span></div>
+      <div class="versus-row" role="row"><span role="cell"><svg aria-hidden="true"><use href="#ic-x"/></svg>Sin tecnología para analizar volumen</span><span role="cell"><svg aria-hidden="true"><use href="#ic-check"/></svg>Procesamiento masivo de datos</span></div>
+      <div class="versus-row" role="row"><span role="cell"><svg aria-hidden="true"><use href="#ic-x"/></svg>Incorpora los cambios normativos tarde</span><span role="cell"><svg aria-hidden="true"><use href="#ic-check"/></svg>Monitoreo normativo activo y continuo</span></div>
+      <div class="versus-row" role="row"><span role="cell"><svg aria-hidden="true"><use href="#ic-x"/></svg>Gestión opaca, difícil de auditar</span><span role="cell"><svg aria-hidden="true"><use href="#ic-check"/></svg>Reportes trazables en todo momento</span></div>
+      <div class="versus-row" role="row"><span role="cell"><svg aria-hidden="true"><use href="#ic-x"/></svg>No capacita al equipo interno</span><span role="cell"><svg aria-hidden="true"><use href="#ic-check"/></svg>Corrige las prácticas desde la raíz</span></div>
     </div>
   </div>
 </section>
 
 <!-- CTA CON FOTO ---------------------------------------------------- -->
-<section class="cta-band">
+<section class="cta-band" aria-labelledby="cta-title">
   <div class="cta-media" aria-hidden="true">
-    <img src="assets/img/fotos/resultado-exito.jpg" alt="" loading="lazy" data-parallax="0.15" />
+    <img src="assets/img/fotos/resultado-exito.jpg" alt="" loading="lazy" data-parallax="0.14" />
   </div>
-  <div class="wrap cta-body" data-reveal>
-    <h2>¿Tu empresa tiene errores previsionales sin detectar?</h2>
-    <p>Empieza con un diagnóstico sin costo. Te mostramos exactamente dónde está el problema.</p>
+  <div class="wrap cta-body">
+    <div data-reveal>
+      <h2 id="cta-title">¿Tu empresa tiene errores previsionales sin detectar?</h2>
+      <p>Empieza con un diagnóstico sin costo. Te mostramos exactamente dónde está el problema.</p>
+    </div>
+    <div class="cta-actions" data-reveal>
+      <button type="button" class="btn btn-paper" data-open-form><span>Solicitar diagnóstico</span><svg class="arr" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
+      <a class="cta-mail" href="mailto:contacto@b-ram.cl"><svg aria-hidden="true"><use href="#ic-mail"/></svg>contacto@b-ram.cl</a>
+    </div>
   </div>
 </section>
 
 <!-- METODOLOGÍA ----------------------------------------------------- -->
-<section class="method" id="metodologia">
+<section class="method" id="metodologia" aria-labelledby="method-title">
   <div class="wrap">
-    <div class="sec-head">
-      <h2 class="h2" data-reveal>Un modelo de trabajo <em>estructurado, técnico y trazable.</em></h2>
+    <div class="method-head">
+      <h2 class="h2" id="method-title" data-reveal>Un modelo de trabajo <em>estructurado, técnico y trazable.</em></h2>
       <p class="lead" data-reveal>Cada etapa tiene un propósito claro y entregables definidos. No improvisamos: ejecutamos un proceso probado.</p>
     </div>
 
-    <div class="proc" id="proc" data-reveal>
-      <div class="proc-side" id="proc-side">
-        <span class="proc-ind" aria-hidden="true"></span>
-        <ol class="proc-list" role="tablist" aria-label="Etapas de la metodología">
-          <li><button type="button" role="tab" class="proc-step active" id="proc-tab-0" aria-controls="proc-panel-0" aria-selected="true">
-            <span class="proc-n">01</span>
-            <span class="proc-t"><b>Diagnóstico y levantamiento</b><small>Revisión del historial desde cero</small></span>
-            <span class="proc-bar" aria-hidden="true"><i></i></span>
-          </button></li>
-          <li><button type="button" role="tab" class="proc-step" id="proc-tab-1" aria-controls="proc-panel-1" aria-selected="false" tabindex="-1">
-            <span class="proc-n">02</span>
-            <span class="proc-t"><b>Análisis</b><small>Origen y magnitud de cada diferencia</small></span>
-            <span class="proc-bar" aria-hidden="true"><i></i></span>
-          </button></li>
-          <li><button type="button" role="tab" class="proc-step" id="proc-tab-2" aria-controls="proc-panel-2" aria-selected="false" tabindex="-1">
-            <span class="proc-n">03</span>
-            <span class="proc-t"><b>Plan de ejecución</b><small>Prioridades, rutas y responsables</small></span>
-            <span class="proc-bar" aria-hidden="true"><i></i></span>
-          </button></li>
-          <li><button type="button" role="tab" class="proc-step" id="proc-tab-3" aria-controls="proc-panel-3" aria-selected="false" tabindex="-1">
-            <span class="proc-n">04</span>
-            <span class="proc-t"><b>Recuperación y regularización</b><small>Gestión ante cada institución</small></span>
-            <span class="proc-bar" aria-hidden="true"><i></i></span>
-          </button></li>
-          <li><button type="button" role="tab" class="proc-step" id="proc-tab-4" aria-controls="proc-panel-4" aria-selected="false" tabindex="-1">
-            <span class="proc-n">05</span>
-            <span class="proc-t"><b>Control y monitoreo continuo</b><small>Para que el error no vuelva</small></span>
-            <span class="proc-bar" aria-hidden="true"><i></i></span>
-          </button></li>
-        </ol>
-      </div>
-      <div class="proc-stage">
-        <div class="proc-media" aria-hidden="true">
-          <img src="assets/img/fotos/revision-documentos.jpg" alt="" loading="lazy" class="on" />
-          <img src="assets/img/fotos/analisis-datos.jpg" alt="" loading="lazy" />
-          <img src="assets/img/fotos/equipo-presentacion.jpg" alt="" loading="lazy" />
-          <img src="assets/img/fotos/reunion-asesoria.jpg" alt="" loading="lazy" />
-          <img src="assets/img/fotos/hero-edificios.jpg" alt="" loading="lazy" />
-          <span class="proc-big" id="proc-big">01</span>
-        </div>
-        <div class="proc-panels">
-        <div class="proc-panel on" role="tabpanel" id="proc-panel-0" aria-labelledby="proc-tab-0">
-          <div class="proc-panel-head">
-            <span class="proc-ic"><svg aria-hidden="true"><use href="#ic-file-check"/></svg></span>
-            <div><span class="proc-count">Etapa 01 <i>/ 05</i></span><h3>Diagnóstico y levantamiento</h3></div>
+    <div class="proc" id="proc">
+      <div class="proc-visual" aria-hidden="true">
+        <div class="proc-visual-inner">
+          <div class="proc-media">
+            <img src="assets/img/fotos/revision-documentos.jpg" alt="" loading="lazy" class="on" />
+            <img src="assets/img/fotos/analisis-datos.jpg" alt="" loading="lazy" />
+            <img src="assets/img/fotos/equipo-presentacion.jpg" alt="" loading="lazy" />
+            <img src="assets/img/fotos/reunion-asesoria.jpg" alt="" loading="lazy" />
+            <img src="assets/img/fotos/hero-edificios.jpg" alt="" loading="lazy" />
+            <span class="proc-big"><span id="proc-big">01</span><i>/05</i></span>
           </div>
-          <p class="proc-desc">Revisamos el historial previsional desde cero y detectamos las primeras señales de inconsistencia.</p>
-          <div class="proc-cols">
-            <div><p class="proc-sub">Qué hacemos</p><ul class="proc-items"><li style="--i:0"><svg aria-hidden="true"><use href="#ic-check"/></svg>Levantamiento de planillas y cotizaciones históricas</li><li style="--i:1"><svg aria-hidden="true"><use href="#ic-check"/></svg>Cruce con información de AFP, Isapres y AFC</li><li style="--i:2"><svg aria-hidden="true"><use href="#ic-check"/></svg>Primeras alertas de inconsistencia</li></ul></div>
-            <div class="proc-deliv"><p class="proc-sub">Entregable</p><p class="proc-deliv-t"><svg aria-hidden="true"><use href="#ic-report"/></svg>Mapa inicial de riesgos previsionales</p></div>
+          <div class="proc-meter">
+            <span class="proc-meter-t" id="proc-meter-t">Diagnóstico y levantamiento</span>
+            <span class="proc-meter-bar"><i id="proc-meter-fill"></i></span>
           </div>
-        </div>
-        <div class="proc-panel" role="tabpanel" id="proc-panel-1" aria-labelledby="proc-tab-1" inert aria-hidden="true">
-          <div class="proc-panel-head">
-            <span class="proc-ic"><svg aria-hidden="true"><use href="#ic-cpu"/></svg></span>
-            <div><span class="proc-count">Etapa 02 <i>/ 05</i></span><h3>Análisis</h3></div>
-          </div>
-          <p class="proc-desc">Excesos, subsidios no cobrados, periodos sin cobertura: el origen y la magnitud real de cada diferencia.</p>
-          <div class="proc-cols">
-            <div><p class="proc-sub">Qué hacemos</p><ul class="proc-items"><li style="--i:0"><svg aria-hidden="true"><use href="#ic-check"/></svg>Detección de excesos y pagos duplicados</li><li style="--i:1"><svg aria-hidden="true"><use href="#ic-check"/></svg>Subsidios a favor del empleador no cobrados</li><li style="--i:2"><svg aria-hidden="true"><use href="#ic-check"/></svg>Periodos sin cobertura y rezagos</li></ul></div>
-            <div class="proc-deliv"><p class="proc-sub">Entregable</p><p class="proc-deliv-t"><svg aria-hidden="true"><use href="#ic-report"/></svg>Informe ejecutivo en 15 días hábiles</p></div>
-          </div>
-        </div>
-        <div class="proc-panel" role="tabpanel" id="proc-panel-2" aria-labelledby="proc-tab-2" inert aria-hidden="true">
-          <div class="proc-panel-head">
-            <span class="proc-ic"><svg aria-hidden="true"><use href="#ic-report"/></svg></span>
-            <div><span class="proc-count">Etapa 03 <i>/ 05</i></span><h3>Plan de ejecución</h3></div>
-          </div>
-          <p class="proc-desc">Qué se resuelve primero, cómo y ante qué entidad. Nada se ejecuta sin un plan aprobado.</p>
-          <div class="proc-cols">
-            <div><p class="proc-sub">Qué hacemos</p><ul class="proc-items"><li style="--i:0"><svg aria-hidden="true"><use href="#ic-check"/></svg>Priorización por monto y riesgo</li><li style="--i:1"><svg aria-hidden="true"><use href="#ic-check"/></svg>Ruta de trámites por institución</li><li style="--i:2"><svg aria-hidden="true"><use href="#ic-check"/></svg>Responsables y plazos definidos</li></ul></div>
-            <div class="proc-deliv"><p class="proc-sub">Entregable</p><p class="proc-deliv-t"><svg aria-hidden="true"><use href="#ic-report"/></svg>Plan de trabajo aprobado por tu empresa</p></div>
-          </div>
-        </div>
-        <div class="proc-panel" role="tabpanel" id="proc-panel-3" aria-labelledby="proc-tab-3" inert aria-hidden="true">
-          <div class="proc-panel-head">
-            <span class="proc-ic"><svg aria-hidden="true"><use href="#ic-exchange"/></svg></span>
-            <div><span class="proc-count">Etapa 04 <i>/ 05</i></span><h3>Recuperación y regularización</h3></div>
-          </div>
-          <p class="proc-desc">Tramitamos ante AFP, Isapres, AFC y Mutuales, con seguimiento de cada caso hasta su resolución.</p>
-          <div class="proc-cols">
-            <div><p class="proc-sub">Qué hacemos</p><ul class="proc-items"><li style="--i:0"><svg aria-hidden="true"><use href="#ic-check"/></svg>Gestión ante AFP, Isapres, AFC y Mutuales</li><li style="--i:1"><svg aria-hidden="true"><use href="#ic-check"/></svg>Seguimiento caso a caso</li><li style="--i:2"><svg aria-hidden="true"><use href="#ic-check"/></svg>Respaldo documental de cada trámite</li></ul></div>
-            <div class="proc-deliv"><p class="proc-sub">Entregable</p><p class="proc-deliv-t"><svg aria-hidden="true"><use href="#ic-report"/></svg>Montos recuperados y deudas regularizadas</p></div>
-          </div>
-        </div>
-        <div class="proc-panel" role="tabpanel" id="proc-panel-4" aria-labelledby="proc-tab-4" inert aria-hidden="true">
-          <div class="proc-panel-head">
-            <span class="proc-ic"><svg aria-hidden="true"><use href="#ic-sync"/></svg></span>
-            <div><span class="proc-count">Etapa 05 <i>/ 05</i></span><h3>Control y monitoreo continuo</h3></div>
-          </div>
-          <p class="proc-desc">Informe con resultados y recomendaciones, y revisiones mensuales para que el error no vuelva.</p>
-          <div class="proc-cols">
-            <div><p class="proc-sub">Qué hacemos</p><ul class="proc-items"><li style="--i:0"><svg aria-hidden="true"><use href="#ic-check"/></svg>Revisión después de cada pago de cotizaciones</li><li style="--i:1"><svg aria-hidden="true"><use href="#ic-check"/></svg>Alertas por cambios normativos</li><li style="--i:2"><svg aria-hidden="true"><use href="#ic-check"/></svg>Recomendaciones para el equipo interno</li></ul></div>
-            <div class="proc-deliv"><p class="proc-sub">Entregable</p><p class="proc-deliv-t"><svg aria-hidden="true"><use href="#ic-report"/></svg>Informe de resultados y monitoreo mensual</p></div>
-          </div>
-        </div>
         </div>
       </div>
+
+      <ol class="proc-steps" id="proc-steps">
+        <li class="step is-active" data-step="0">
+          <span class="step-n">01</span>
+          <div class="step-body">
+            <h3>Diagnóstico y levantamiento</h3>
+            <p class="step-desc">Revisamos el historial previsional desde cero y detectamos las primeras señales de inconsistencia.</p>
+            <ul class="step-items">
+              <li>Levantamiento de planillas y cotizaciones históricas</li>
+              <li>Cruce con información de AFP, Isapres y AFC</li>
+              <li>Primeras alertas de inconsistencia</li>
+            </ul>
+            <p class="step-deliv"><svg aria-hidden="true"><use href="#ic-report"/></svg><span><small>Entregable</small>Mapa inicial de riesgos previsionales</span></p>
+          </div>
+        </li>
+        <li class="step" data-step="1">
+          <span class="step-n">02</span>
+          <div class="step-body">
+            <h3>Análisis</h3>
+            <p class="step-desc">Excesos, subsidios no cobrados, periodos sin cobertura: el origen y la magnitud real de cada diferencia.</p>
+            <ul class="step-items">
+              <li>Detección de excesos y pagos duplicados</li>
+              <li>Subsidios a favor del empleador no cobrados</li>
+              <li>Periodos sin cobertura y rezagos</li>
+            </ul>
+            <p class="step-deliv"><svg aria-hidden="true"><use href="#ic-report"/></svg><span><small>Entregable</small>Informe ejecutivo en 15 días hábiles</span></p>
+          </div>
+        </li>
+        <li class="step" data-step="2">
+          <span class="step-n">03</span>
+          <div class="step-body">
+            <h3>Plan de ejecución</h3>
+            <p class="step-desc">Qué se resuelve primero, cómo y ante qué entidad. Nada se ejecuta sin un plan aprobado.</p>
+            <ul class="step-items">
+              <li>Priorización por monto y riesgo</li>
+              <li>Ruta de trámites por institución</li>
+              <li>Responsables y plazos definidos</li>
+            </ul>
+            <p class="step-deliv"><svg aria-hidden="true"><use href="#ic-report"/></svg><span><small>Entregable</small>Plan de trabajo aprobado por tu empresa</span></p>
+          </div>
+        </li>
+        <li class="step" data-step="3">
+          <span class="step-n">04</span>
+          <div class="step-body">
+            <h3>Recuperación y regularización</h3>
+            <p class="step-desc">Tramitamos ante AFP, Isapres, AFC y Mutuales, con seguimiento de cada caso hasta su resolución.</p>
+            <ul class="step-items">
+              <li>Gestión ante AFP, Isapres, AFC y Mutuales</li>
+              <li>Seguimiento caso a caso</li>
+              <li>Respaldo documental de cada trámite</li>
+            </ul>
+            <p class="step-deliv"><svg aria-hidden="true"><use href="#ic-report"/></svg><span><small>Entregable</small>Montos recuperados y deudas regularizadas</span></p>
+          </div>
+        </li>
+        <li class="step" data-step="4">
+          <span class="step-n">05</span>
+          <div class="step-body">
+            <h3>Control y monitoreo continuo</h3>
+            <p class="step-desc">Informe con resultados y recomendaciones, y revisiones mensuales para que el error no vuelva.</p>
+            <ul class="step-items">
+              <li>Revisión después de cada pago de cotizaciones</li>
+              <li>Alertas por cambios normativos</li>
+              <li>Recomendaciones para el equipo interno</li>
+            </ul>
+            <p class="step-deliv"><svg aria-hidden="true"><use href="#ic-report"/></svg><span><small>Entregable</small>Informe de resultados y monitoreo mensual</span></p>
+          </div>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
 
 <!-- CONTACTO -------------------------------------------------------- -->
-<section class="contact" id="contacto">
-<div class="wrap">
-<div class="contact-card" data-reveal>
-  <div class="contact-side">
-    <div class="contact-side-inner">
-      <h2 class="h2" data-reveal>Pide tu diagnóstico sin compromiso.</h2>
+<section class="contact" id="contacto" aria-labelledby="contact-title">
+  <div class="wrap contact-grid">
+    <div class="contact-side">
+      <h2 class="h2" id="contact-title" data-reveal>Pide tu diagnóstico <em>sin compromiso.</em></h2>
       <p class="lead" data-reveal>Recibirás un informe ejecutivo en <strong>15 días hábiles</strong> con hallazgos cuantificados y un plan de recuperación priorizado.</p>
 
       <div class="next" data-reveal>
         <p class="next-label">Qué pasa después</p>
-        <ol class="next-steps" data-stagger>
+        <ol class="next-steps">
           <li><span class="next-n">1</span><b>Nos escribes</b><small>Con los datos básicos de tu empresa.</small></li>
           <li><span class="next-n">2</span><b>Reunión de diagnóstico</b><small>Revisamos tu contexto previsional, sin costo.</small></li>
           <li><span class="next-n">3</span><b>Informe ejecutivo</b><small>Hallazgos cuantificados y plan priorizado.</small></li>
@@ -405,57 +423,55 @@
         <li class="cc"><svg aria-hidden="true"><use href="#ic-clock"/></svg><span><small>Horario</small>Lunes a viernes, 09:00 a 18:00</span></li>
       </ul>
     </div>
-  </div>
 
-  <div class="contact-form" id="diagnostico">
-    <div class="form" id="form-wrapper">
-      <form id="diag-form" novalidate>
-        <div class="form-head">
-          <h3 class="form-title">Escríbenos</h3>
-          <p class="form-sub">Los campos con <span class="req">*</span> son obligatorios.</p>
-        </div>
-        <div class="form-grid">
-          <div class="fld">
-            <label for="f-nombre">Nombre<span class="req" aria-hidden="true">*</span></label>
-            <input id="f-nombre" type="text" name="nombre" placeholder="Nombre y apellido" autocomplete="name" required />
-            <div class="err" aria-live="polite"></div>
+    <div class="contact-form" id="diagnostico" data-reveal>
+      <div class="form" id="form-wrapper">
+        <form id="diag-form" novalidate>
+          <div class="form-head">
+            <h3 class="form-title">Escríbenos</h3>
+            <p class="form-sub">Los campos con <span class="req">*</span> son obligatorios.</p>
           </div>
-          <div class="fld">
-            <label for="f-empresa">Empresa<span class="req" aria-hidden="true">*</span></label>
-            <input id="f-empresa" type="text" name="empresa" placeholder="Razón social" autocomplete="organization" required />
-            <div class="err" aria-live="polite"></div>
+          <div class="form-grid">
+            <div class="fld">
+              <label for="f-nombre">Nombre<span class="req" aria-hidden="true">*</span></label>
+              <input id="f-nombre" type="text" name="nombre" placeholder="Nombre y apellido" autocomplete="name" required />
+              <div class="err" aria-live="polite"></div>
+            </div>
+            <div class="fld">
+              <label for="f-empresa">Empresa<span class="req" aria-hidden="true">*</span></label>
+              <input id="f-empresa" type="text" name="empresa" placeholder="Razón social" autocomplete="organization" required />
+              <div class="err" aria-live="polite"></div>
+            </div>
+            <div class="fld full">
+              <label for="f-email">Correo<span class="req" aria-hidden="true">*</span></label>
+              <input id="f-email" type="email" name="email" placeholder="nombre@empresa.cl" autocomplete="email" required />
+              <div class="err" aria-live="polite"></div>
+            </div>
+            <div class="fld full">
+              <label for="f-mensaje">Mensaje <span class="opt">(opcional)</span></label>
+              <textarea id="f-mensaje" name="mensaje" placeholder="Cuéntanos brevemente tu necesidad o contexto."></textarea>
+              <div class="err" aria-live="polite"></div>
+            </div>
           </div>
-          <div class="fld full">
-            <label for="f-email">Correo<span class="req" aria-hidden="true">*</span></label>
-            <input id="f-email" type="email" name="email" placeholder="nombre@empresa.cl" autocomplete="email" required />
-            <div class="err" aria-live="polite"></div>
+          <div class="hp" aria-hidden="true"><label>No completar <input type="text" name="sitio_web" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="form-foot">
+            <p class="form-note">Al enviar aceptas nuestra política de tratamiento de datos. No compartimos información con terceros.</p>
+            <button class="btn" type="submit">
+              <span class="btn-label">Enviar solicitud</span>
+              <svg class="arr" aria-hidden="true"><use href="#ic-arrow"/></svg>
+            </button>
           </div>
-          <div class="fld full">
-            <label for="f-mensaje">Mensaje <span class="opt">(opcional)</span></label>
-            <textarea id="f-mensaje" name="mensaje" placeholder="Cuéntanos brevemente tu necesidad o contexto."></textarea>
-            <div class="err" aria-live="polite"></div>
-          </div>
-        </div>
-        <div class="hp" aria-hidden="true"><label>No completar <input type="text" name="sitio_web" tabindex="-1" autocomplete="off" /></label></div>
-        <div class="form-foot">
-          <p class="form-note">Al enviar aceptas nuestra política de tratamiento de datos. No compartimos información con terceros.</p>
-          <button class="btn" type="submit">
-            <span class="btn-label">Enviar solicitud</span>
-            <svg class="arr" aria-hidden="true"><use href="#ic-arrow"/></svg>
-          </button>
-        </div>
-      </form>
+        </form>
+      </div>
     </div>
   </div>
-</div>
-</div>
 </section>
 
 </main>
 
 <!-- FOOTER ---------------------------------------------------------- -->
 <footer class="footer">
-  <div class="wrap foot-row">
+  <div class="wrap foot-top-row">
     <div class="foot-brand">
       <a href="#top" class="brand" data-scroll-top>
         <img src="assets/img/LogoWhite.png" alt="" class="brand-mark" width="30" height="30" />
@@ -463,10 +479,23 @@
       </a>
       <p>Consultoría en gestión previsional. <em>Recuperación, regularización y control real.</em></p>
     </div>
-    <div class="foot-end">
-      <span class="foot-copy">© <span id="year">2026</span> B-RAM · Todos los derechos reservados</span>
-      <a href="#top" class="foot-top" data-scroll-top>Volver arriba <span class="foot-top-ic"><svg aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></span></a>
+    <nav class="foot-col" aria-label="Secciones del sitio">
+      <p class="foot-h">Secciones</p>
+      <a href="#quienes-somos">Quiénes somos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#diferenciadores">Por qué B-RAM</a>
+      <a href="#metodologia">Metodología</a>
+    </nav>
+    <div class="foot-col">
+      <p class="foot-h">Contacto</p>
+      <a href="mailto:contacto@b-ram.cl">contacto@b-ram.cl</a>
+      <span>+56 9 XXXX XXXX</span>
+      <span>Av. Apoquindo 4501, of. 1402, Las Condes</span>
     </div>
+  </div>
+  <div class="wrap foot-row">
+    <span class="foot-copy">© <span id="year">2026</span> B-RAM · Todos los derechos reservados</span>
+    <a href="#top" class="foot-top" data-scroll-top>Volver arriba <span class="foot-top-ic"><svg aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></span></a>
   </div>
 </footer>
 
@@ -476,7 +505,7 @@
 <aside id="float-panel" class="float-panel" role="dialog" aria-modal="true" aria-labelledby="float-panel-heading" aria-hidden="true">
   <div class="float-panel-inner" id="float-panel-inner">
     <div class="fp-head">
-      <img class="fp-head-img" src="assets/img/fotos/reunion-asesoria.jpg" alt="" decoding="async" />
+      <img class="fp-head-img" src="assets/img/fotos/reunion-asesoria.jpg" alt="" decoding="async" loading="lazy" />
       <div class="float-panel-hd">
         <div>
           <h2 class="float-panel-title" id="float-panel-heading">Diagnóstico sin costo</h2>
